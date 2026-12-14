@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDoS Defense | Live Network Monitor</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SECURITY OPERATIONS / LOCAL SENSOR</p>
+      <h1>DDoS Defense Command Center</h1>
+      <p class="subtle">Live host telemetry, packet capture, firewall drops, and CIC-IDS2017 model readiness.</p>
+    </div>
+    <div class="status">
+      <span id="capture-dot" class="dot"></span>
+      <span id="capture-status">Connecting…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article><span>PACKETS / SECOND</span><strong id="pps">—</strong><small>Scapy packets observed</small></article>
+      <article><span>HTTP REQUESTS / SECOND</span><strong id="rps">—</strong><small>Plaintext HTTP only</small></article>
+      <article><span>ACTIVE CONNECTIONS</span><strong id="connections">—</strong><small>Windows socket table</small></article>
+      <article><span>BLOCKED IPs</span><strong id="blocked">—</strong><small>Windows Firewall DROP log</small></article>
+      <article class="threat-card"><span>THREAT LEVEL</span><strong id="threat">—</strong><span id="ddos-tag" class="ddos-tag" hidden>DDoS</span><small id="score">Score — / 100</small><small id="threat-basis">Basis —</small></article>
+      <article><span>MODEL STATUS</span><strong id="model">—</strong><small id="model-detail">Loading verified artifact…</small></article>
+    </section>
+
+    <section class="panel simulation-panel" aria-labelledby="simulation-title">
+      <div class="panel-head"><div><p class="eyebrow">OFFLINE DEMONSTRATION / NOT LIVE EVIDENCE</p><h2 id="simulation-title">Controlled DDoS simulation</h2></div><a class="sim-link" href="/simulator" target="_blank" rel="noopener">Open Simulator</a></div>
+      <p class="note">Illustrative scenarios only. No attack packets, model inference, or firewall changes. Live measurements above are unaffected.</p>
+      <dl class="health"><div><dt>Simulation status</dt><dd id="simulation-status" aria-live="polite">Inactive</dd></div><div><dt>Illustrative scenario</dt><dd id="simulation-scenario">—</dd></div><div><dt>Illustrative resource pressure</dt><dd id="simulation-pressure">—</dd></div></dl>
+      <progress id="simulation-meter" max="100" value="0" aria-label="Illustrative resource pressure"></progress>
+      <p id="simulation-description" class="note">Start the illustrative demo from the separate simulator page.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="model-test-title">
+      <div class="panel-head">
+        <div><p class="eyebrow">OFFLINE MODEL INFERENCE / SYNTHETIC INPUT</p><h2 id="model-test-title">Random Forest model test</h2></div>
+        <button id="model-test-run" type="button">Run Model Test</button>
+      </div>
+      <p class="note">Benchmarks repeated inference on the same zero-valued synthetic feature vector using the existing model. No attack traffic is generated. Confidence is not detection accuracy. Live telemetry is unaffected.</p>
+      <dl class="health">
+        <div><dt>Test status</dt><dd id="model-test-status" role="status">Ready</dd></div>
+        <div><dt>Actual ML prediction</dt><dd id="model-test-label">—</dd></div>
+        <div><dt>Model confidence</dt><dd id="model-test-confidence">—</dd></div>
+        <div><dt>Features</dt><dd id="model-test-features">—</dd></div>
+        <div><dt>Processing time</dt><dd id="model-test-time">—</dd></div>
+        <div><dt>Top prediction 1</dt><dd id="model-test-top-1">—</dd></div>
+        <div><dt>Top prediction 2</dt><dd id="model-test-top-2">—</dd></div>
+        <div><dt>Top prediction 3</dt><dd id="model-test-top-3">—</dd></div>
+        <div><dt>Benchmark runs</dt><dd id="model-test-bench-runs">—</dd></div>
+        <div><dt>Average processing time</dt><dd id="model-test-bench-avg">—</dd></div>
+        <div><dt>Minimum processing time</dt><dd id="model-test-bench-min">—</dd></div>
+        <div><dt>Maximum processing time</dt><dd id="model-test-bench-max">—</dd></div>
+        <div><dt>Prediction consistency</dt><dd id="model-test-bench-consistent">—</dd></div>
+      </dl>
+      <p id="model-test-message" class="note" aria-live="polite"></p>
+    </section>
+
+    <section class="grid">
+      <article class="panel wide">
+        <div class="panel-head"><div><p class="eyebrow">MEASURED TELEMETRY</p><h2>Network throughput</h2></div><span id="updated">—</span></div>
+        <div class="chart-wrap"><canvas id="traffic-chart" aria-label="Measured network throughput chart"></canvas></div>
+        <div class="legend"><span><i class="incoming"></i>Incoming Mbps</span><span><i class="outgoing"></i>Outgoing Mbps</span><span><i class="packets"></i>Packets/s</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">SENSOR HEALTH</p><h2>Runtime status</h2></div></div>
+        <dl class="health">
+          <div><dt>Adapters</dt><dd id="adapter">—</dd></div>
+          <div><dt>Packet capture</dt><dd id="packet-capture">—</dd></div>
+          <div><dt>Prediction capture</dt><dd id="prediction-capture">—</dd></div>
+          <div><dt>Firewall log</dt><dd id="firewall-log">—</dd></div>
+          <div><dt>Controlled demo</dt><dd id="demo-status">—</dd></div>
+          <div><dt>ML classes</dt><dd id="classes">—</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="capture-toggle">Stop capture</button>
+          <button id="record-toggle">Record PCAP</button>
+        </div>
+        <p class="note">Controls affect this local sensor only. The app does not change firewall rules or send attack traffic.</p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">LIVE OBSERVATIONS</p><h2>Recent packets</h2></div><button id="refresh-packets" class="ghost">Refresh</button></div>
+        <div class="packet-filters">
+          <input id="source-filter" placeholder="Source IP" autocomplete="off">
+          <input id="destination-filter" placeholder="Destination IP" autocomplete="off">
+          <select id="protocol-filter">
+            <option value="">All protocols</option>
+            <option value="TCP">TCP</option>
+            <option value="UDP">UDP</option>
+            <option value="ICMP">ICMP</option>
+            <option value="HTTP">HTTP</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <button id="clear-filters" class="ghost">Clear</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>TIME</th><th>SOURCE</th><th>DESTINATION</th><th>PROTOCOL</th><th>PORTS</th><th>BYTES</th></tr></thead><tbody id="packets"><tr><td colspan="6" class="empty">Waiting for captured packets…</td></tr></tbody></table></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">TOP TALKERS</p><h2>Observed sources</h2></div></div>
+        <div id="talkers" class="talkers"><p class="empty">No sources observed in the last sample.</p></div>
+        <div class="model-box">
+          <p class="eyebrow">NETWORK ATTACK DETECTION</p>
+          <h3>CIC-IDS2017 model</h3>
+          <p id="model-message">The verified model artifact is checked at startup. Live risk is calculated from this host's measured traffic; no synthetic graph or simulated packet is shown.</p>
+        </div>
+      </article>
+    </section>
+    <section class="panel prediction-panel">
+      <div class="panel-head">
+        <div><p class="eyebrow">LIVE MODEL OUTPUT</p><h2>Network attack predictions</h2></div>
+        <span id="prediction-status">Waiting for complete flows…</span>
+      </div>
+      <p class="note prediction-note">Predictions are produced from captured bidirectional flows after at least four packets. The model sees measured traffic only; incomplete flows may be classified as benign until more evidence arrives.</p>
+      <div class="table-wrap"><table><thead><tr><th>TIME</th><th>SOURCE</th><th>DESTINATION</th><th>PROTOCOL</th><th>FLOW</th><th>DISPLAYED</th><th>ACTUAL ML</th><th>CONFIDENCE</th><th>TOP SIGNALS</th></tr></thead><tbody id="predictions"><tr><td colspan="9" class="empty">No live flow predictions yet.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <script src="/web/app.js"></script>
+  <script src="/web/simulation.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Sensitive configuration
+.env
+.env.*
+*.key
+*.pem
+
+# Network packet captures
+captures/
+*.pcap
+*.pcapng
+
+# Firewall and runtime logs
+logs/
+*.log
+
+# Backup files
+app_backup.py
+*.bak
+*.zip
+
+# IDE settings
+.vscode/
+.idea/
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
+
+# Additional backup files
+app_backup.py.py
+model_test_backup.py
+web_backup/
+
+# Model weights - until redistribution licence is verified
+*.skops
+
+DDoS_Separate_Simulator_Update/
